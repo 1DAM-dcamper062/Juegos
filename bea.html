@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una sorpresa para Bea</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#303b58,#111522 65%);color:#f3f5fa;font:16px/1.5 system-ui,sans-serif}.card{width:min(720px,100%);padding:clamp(22px,5vw,42px);text-align:center;background:#1a2030;border:1px solid #3a4560;border-radius:22px;box-shadow:0 24px 70px #0008}h1{font-size:clamp(30px,6vw,48px);margin:0 0 8px}p{color:#b9c3d8}.form{display:flex;gap:10px;max-width:440px;margin:24px auto}.form input{flex:1;min-width:0;padding:13px 15px;border-radius:10px;border:1px solid #53617f;background:#101625;color:white;font:inherit}.form button{padding:12px 20px;border:0;border-radius:10px;background:#ffcf3f;color:#211900;font-weight:800;cursor:pointer}.result{display:none;margin-top:24px}.result.show{display:block}.message{font-size:clamp(22px,4vw,34px);font-weight:900;color:#ffcf3f;margin:18px 0}.scene{width:min(420px,100%);margin:12px auto 0}.small{font-size:12px;color:#8591a9;margin-top:18px}@media(max-width:480px){.form{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>🎁 Una sorpresa</h1>
+  <p>Escribe tu nombre para descubrir el mensaje secreto.</p>
+  <form class="form" id="nameForm">
+    <input id="name" placeholder="¿Cómo te llamas?" autocomplete="off" required>
+    <button type="submit">Abrir</button>
+  </form>
+  <section class="result" id="result" aria-live="polite">
+    <div class="message" id="message"></div>
+    <div class="scene">
+      <svg viewBox="0 0 420 300" role="img" aria-label="Caricatura satírica de un político ficticio tras unos barrotes">
+        <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#39435a"/><stop offset="1" stop-color="#171d2a"/></linearGradient></defs>
+        <rect width="420" height="300" rx="18" fill="url(#bg)"/>
+        <path d="M25 25h370v250H25z" fill="none" stroke="#71809b" stroke-width="8"/>
+        <path d="M55 25v250M125 25v250M210 25v250M295 25v250M365 25v250" stroke="#aab5c8" stroke-width="9" opacity=".9"/>
+        <path d="M150 228q60-35 120 0v47H150z" fill="#26344b"/>
+        <path d="M172 125q38-45 76 0l17 89H155z" fill="#273c58"/>
+        <ellipse cx="210" cy="102" rx="43" ry="51" fill="#e6b18f"/>
+        <path d="M169 91q3-52 46-53 40 4 43 50-25-23-50-21-19 0-39 24" fill="#4a3030"/>
+        <path d="M185 103h12m27 0h12" stroke="#33252a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M198 127q13 9 25 0" fill="none" stroke="#8e4e4e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M170 174l-30 30m110-30 30 30" stroke="#e6b18f" stroke-width="13" stroke-linecap="round"/>
+        <path d="M164 198q-13 12 0 24l21 8m71-32q13 12 0 24l-21 8" fill="none" stroke="#c5cedd" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="184" cy="226" rx="13" ry="10" fill="none" stroke="#dce4ef" stroke-width="5"/><ellipse cx="236" cy="226" rx="13" ry="10" fill="none" stroke="#dce4ef" stroke-width="5"/>
+        <path d="M197 226h26" stroke="#dce4ef" stroke-width="4"/>
+        <rect x="145" y="264" width="130" height="7" rx="3" fill="#ffcf3f"/>
+        <text x="210" y="291" text-anchor="middle" fill="#ffcf3f" font-size="11" font-family="system-ui">POLÍTICO FICTICIO · SÁTIRA</text>
+      </svg>
+    </div>
+    <p class="small">Caricatura humorística de un personaje político ficticio; no representa una detención real.</p>
+  </section>
+</main>
+<script>
+document.getElementById("nameForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("name").value.trim();
+  if(!name)return;
+  const result=document.getElementById("result");
+  const message=document.getElementById("message");
+  if(name.toLocaleLowerCase("es")==="bea"){
+    message.textContent="¡Adiós, comunista! Vete a votar a Perro Sanxe. 🐶🗳️";
+  }else{
+    message.textContent="¡Hola, "+name+"! Esta sorpresa era para Bea 😅";
+  }
+  result.classList.add("show");
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+</script>
+</body>
+</html>

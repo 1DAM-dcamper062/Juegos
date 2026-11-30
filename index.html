@@ -63,7 +63,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);c
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{margin-bottom:14px}
 .row{display:flex;gap:10px;margin-top:6px}
-.link{background:none;border:0;color:var(--ac);cursor:pointer;padding:0}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;padding:0}\n.passwrap{display:flex;gap:8px;align-items:center}.passwrap input{flex:1;min-width:0}.passwrap button{margin-top:6px}\n#accountActions{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}#accountActions[hidden]{display:none}
 #player{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
 #player.on{display:flex}
 #bar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -125,8 +125,17 @@ footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top
   <h2 id="dTitle">Entrar</h2>
   <form method="dialog" id="dForm">
     <label>Usuario<input id="dUser" autocomplete="username" minlength="3" maxlength="20" required></label>
-    <label>Contraseña<input id="dPass" type="password" autocomplete="current-password" minlength="6" required></label>
-    <div class="row"><button class="btn pri" id="dOk" type="submit">Entrar</button><button class="btn" type="button" id="dCancel">Cancelar</button></div>
+    <label>Contraseña
+      <div class="passwrap"><input id="dPass" type="password" autocomplete="current-password" minlength="6" required><button class="btn" id="dShowPass" type="button" aria-label="Mostrar contraseña">Ver</button></div>
+    </label>
+    <div class="row"><button class="btn pri" id="dOk" type="submit">Entrar</button><button class="btn" id="dCancel" type="button">Cancelar</button></div>
+    <div id="accountActions" hidden>
+      <label>Nueva contraseña
+        <div class="passwrap"><input id="dNewPass" type="password" minlength="6" autocomplete="new-password"><button class="btn" id="dShowNewPass" type="button">Ver</button></div>
+      </label>
+      <button class="btn pri" id="dChangePass" type="button">Cambiar contraseña</button>
+      <button class="link" id="dLogout" type="button">Cerrar sesión</button>
+    </div>
     <p class="msg" id="dMsg"></p>
     <button class="link" type="button" id="dSwitch">¿No tienes cuenta? Crear una</button>
   </form>
@@ -153,7 +162,8 @@ const GAMES = [
   { id:"moto3d",  file:"moto3d.html",  name:"Moto 3D", tag:"Carreras", desc:"Acelera, esquiva y mejora tu moto." },
   { id:"ajedrez", file:"ajedrez.html", name:"Ajedrez", tag:"Mesa · Online", desc:"Juega contra la máquina o reta online a otro usuario." },
   { id:"damas",   file:"damas.html",   name:"Damas",   tag:"Mesa · Online", desc:"Damas españolas: juega contra la máquina o contra otro usuario." },
-  { id:"parchis", file:"parchis.html", name:"Parchís", tag:"Mesa · Online", desc:"Parchís español: juega contra la máquina o crea una sala online." }
+  { id:"parchis", file:"parchis.html", name:"Parchís", tag:"Mesa · Online", desc:"Parchís español: juega contra la máquina o crea una sala online." },
+  { id:"bea", file:"bea.html", name:"Mensaje para Bea", tag:"Humor", desc:"Una sorpresa política y una caricatura entre rejas." }
 ];
 
 /* ===== Miniaturas (SVG propio; si existe miniaturas/<id>.jpg se usa esa imagen) ===== */
@@ -166,7 +176,7 @@ const ART = {
   damas:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><defs><pattern id="pda" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#5b6f96"/><rect width="10" height="10" fill="#c9d3e6"/><rect x="10" y="10" width="10" height="10" fill="#c9d3e6"/></pattern></defs><rect width="160" height="100" fill="url(#pda)"/><g stroke="rgba(0,0,0,.3)" stroke-width="2"><circle cx="45" cy="45" r="8" fill="#ffcf3f"/><circle cx="85" cy="45" r="8" fill="#1c1f29"/><circle cx="105" cy="65" r="8" fill="#ffcf3f"/><circle cx="65" cy="25" r="8" fill="#1c1f29"/><circle cx="125" cy="45" r="8" fill="#ffcf3f"/></g></svg>`,
   parchis:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#1a1e28"/><rect x="52" y="6" width="56" height="88" rx="10" fill="none" stroke="#303749" stroke-width="3"/><circle cx="62" cy="20" r="8" fill="#6ea8ff"/><circle cx="98" cy="20" r="8" fill="#ffcf3f"/><circle cx="62" cy="80" r="8" fill="#5ad28a"/><circle cx="98" cy="80" r="8" fill="#ff6b6b"/><rect x="68" y="34" width="24" height="32" rx="6" fill="#e9ecf2"/><g fill="#12151c"><circle cx="75" cy="42" r="3"/><circle cx="85" cy="50" r="3"/><circle cx="75" cy="58" r="3"/></g></svg>`
 };
-const thumb = id => `<img src="miniaturas/${id}.jpg" alt="" loading="lazy" onerror="this.remove()">` + ART[id];
+const thumb = id => `<img src="miniaturas/${id}.jpg" alt="" loading="lazy" onerror="this.remove()">` + (ART[id] || `<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#303b58"/><text x="80" y="62" text-anchor="middle" font-size="42">🎁</text></svg>`);
 
 /* ===== Datos: Supabase o local ===== */
 const remote = !!(CFG.URL && CFG.KEY);
@@ -203,6 +213,16 @@ const API = {
     const us = LS("g_users") || {};
     if (us[u.toLowerCase()] !== await hash(p)) throw new Error("Usuario o contraseña incorrectos.");
     return { uid: "l_" + u.toLowerCase(), name: u };
+  },
+  async changePassword(current, next) {
+    if (!SES) throw new Error("Inicia sesión primero.");
+    if (remote) {
+      const r = await sb("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password: next }) });
+      return r;
+    }
+    const us = LS("g_users") || {}, key = SES.name.toLowerCase();
+    if (us[key] !== await hash(current)) throw new Error("La contraseña actual no es correcta.");
+    us[key] = await hash(next); LS("g_users", us);
   },
   async loadProg() {
     if (!SES) return LS("g_prog_guest") || {};
@@ -335,6 +355,9 @@ addEventListener("message", e => {
 let mode = "login";
 function setMode(m) {
   mode = m;
+  $("dForm").querySelector("label").hidden = false;
+  $("dPass").required = true; $("dOk").hidden = false; $("dSwitch").hidden = false;
+  $("accountActions").hidden = true;
   $("dTitle").textContent = m === "login" ? "Entrar" : "Crear cuenta";
   $("dOk").textContent = m === "login" ? "Entrar" : "Crear cuenta";
   $("dSwitch").textContent = m === "login" ? "¿No tienes cuenta? Crear una" : "¿Ya tienes cuenta? Entrar";
@@ -345,12 +368,43 @@ function setSession(s) {
   mpClient = null; SES = s; s ? LS("g_session", s) : localStorage.removeItem("g_session");
   $("accBtn").textContent = s ? s.name + " · Salir" : "Entrar";
 }
-$("accBtn").onclick = async () => {
-  if (SES) { await closeGame(); setSession(null); PROG = await API.loadProg(); toast("Sesión cerrada"); return show(location.hash.slice(1)); }
+$("accBtn").onclick = () => {
+  if (SES) {
+    setMode("account");
+    $("dTitle").textContent = "Mi cuenta · " + SES.name;
+    $("dForm").querySelector("label").hidden = true;
+    $("dPass").required = false; $("dPass").value = "";
+    $("dOk").hidden = true; $("dSwitch").hidden = true;
+    $("accountActions").hidden = false; $("dNewPass").value = "";
+    $("dlg").showModal();
+    return;
+  }
   setMode("login"); $("dlg").showModal();
 };
 $("dSwitch").onclick = () => setMode(mode === "login" ? "signup" : "login");
 $("dCancel").onclick = () => $("dlg").close();
+function togglePassword(inputId, buttonId) {
+  const input = $(inputId), button = $(buttonId);
+  input.type = input.type === "password" ? "text" : "password";
+  button.textContent = input.type === "password" ? "Ver" : "Ocultar";
+  button.setAttribute("aria-label", input.type === "password" ? "Mostrar contraseña" : "Ocultar contraseña");
+}
+$("dShowPass").onclick = () => togglePassword("dPass", "dShowPass");
+$("dShowNewPass").onclick = () => togglePassword("dNewPass", "dShowNewPass");
+$("dChangePass").onclick = async () => {
+  const next = $("dNewPass").value, m = $("dMsg");
+  if (next.length < 6) { m.className = "msg err"; m.textContent = "La nueva contraseña debe tener al menos 6 caracteres."; return; }
+  m.className = "msg"; m.textContent = "Actualizando contraseña…";
+  try {
+    await API.changePassword("", next);
+    m.className = "msg ok"; m.textContent = "Contraseña cambiada correctamente.";
+    $("dNewPass").value = "";
+  } catch (err) { m.className = "msg err"; m.textContent = "No se pudo cambiar: " + err.message; }
+};
+$("dLogout").onclick = async () => {
+  await closeGame(); setSession(null); PROG = await API.loadProg();
+  $("dlg").close(); toast("Sesión cerrada"); show(location.hash.slice(1));
+};
 $("dForm").addEventListener("submit", async e => {
   e.preventDefault();
   const u = $("dUser").value.trim(), p = $("dPass").value, m = $("dMsg");
