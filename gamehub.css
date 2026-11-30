@@ -148,3 +148,52 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
 .gamehub-footer .footer-brand span{color:#b5ff5c;padding:0 5px}
 .gamehub-footer .footer-rule{width:min(420px,78vw);height:1px;background:#51485f}
 .gamehub-footer .footer-credit{font-family:"DM Sans",sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;color:#a19bad}
+
+/* PERFIL GAMEHUB — distribución y tamaños corregidos */
+#v-perfil{max-width:980px;margin:0 auto}
+#v-perfil>h2:first-child{font-size:clamp(25px,3vw,34px);margin:0 0 20px}
+#v-perfil>.box{padding:clamp(18px,3vw,30px);border-radius:18px}
+#v-perfil .profile-head{display:flex;align-items:center;gap:24px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line);min-width:0}
+#v-perfil img.avatar{
+  display:block!important;width:132px!important;height:132px!important;
+  min-width:132px!important;max-width:132px!important;min-height:132px!important;
+  max-height:132px!important;flex:0 0 132px;aspect-ratio:1/1;
+  object-fit:cover;border-radius:50%;border:3px solid var(--ac);
+  background:#30394c;box-shadow:0 8px 26px #0005
+}
+#v-perfil .profile-head>div{flex:1;min-width:0}
+#v-perfil #profileDisplayName{font-size:clamp(22px,3vw,29px);margin:0 0 4px}
+#v-perfil #profileSince{color:var(--mut);font-size:13px;margin:0 0 12px!important}
+#v-perfil .profile-head label{display:block;max-width:340px;margin:12px 0 0!important}
+#v-perfil #avatarFile{font-size:12px;padding:8px;margin-top:7px}
+#v-perfil .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:20px 0}
+#v-perfil #profileStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+#v-perfil .profile-stat{padding:18px 20px;background:#1b1824;border:1px solid var(--line);border-radius:13px;min-width:0}
+#v-perfil .profile-stat b{display:block;font:700 26px "Chakra Petch","Space Grotesk",sans-serif;color:var(--ac);margin-bottom:3px}
+#v-perfil .profile-stat span{font-size:12px;color:var(--mut)}
+#v-perfil .profile-grid label{min-width:0;margin:0;color:var(--mut);font-size:13px}
+#v-perfil .profile-grid input{width:100%;min-width:0;padding:11px 12px}
+#v-perfil .profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+#v-perfil .profile-actions .btn{min-width:130px}
+#v-perfil #profileMsg{margin-top:12px}
+#v-perfil>h2:not(:first-child){font-size:22px;margin:32px 0 14px!important}
+#v-perfil .profile-table{overflow-x:auto;padding:8px 16px}
+#v-perfil .profile-table table{min-width:480px}
+#v-perfil .profile-table th,#v-perfil .profile-table td{padding:12px 14px}
+#v-perfil #rankTabs{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:650px){
+  #v-perfil .profile-head{align-items:flex-start;gap:16px}
+  #v-perfil img.avatar{width:92px!important;height:92px!important;min-width:92px!important;max-width:92px!important;min-height:92px!important;max-height:92px!important;flex-basis:92px}
+  #v-perfil .profile-grid{grid-template-columns:1fr;gap:10px}
+  #v-perfil #profileStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #v-perfil .profile-stat{padding:12px 9px}
+  #v-perfil .profile-stat b{font-size:20px}
+  #v-perfil .profile-stat span{font-size:10px;line-height:1.35}
+  #v-perfil .profile-actions{display:grid;grid-template-columns:1fr}
+  #v-perfil .profile-actions .btn{width:100%}
+}
+@media(max-width:380px){
+  #v-perfil .profile-head{flex-direction:column;align-items:center;text-align:center}
+  #v-perfil .profile-head label{text-align:left}
+  #v-perfil #profileStats{grid-template-columns:1fr}
+}
