@@ -7,14 +7,7 @@ canvas{width:min(96vw,78vh,760px);height:auto;border-radius:14px;background:#171
 .die span{width:12px;height:12px;border-radius:50%;margin:auto}.die .on{background:#12151c}
 .pl{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:9px;border:2px solid transparent}.pl.on{border-color:var(--ac);background:#222836}
 .pl i{width:16px;height:16px;border-radius:50%;flex:none}.pl span{margin-left:auto;color:#98a0b3;font-size:13px}
-</style>
-<style>
-#pie-david{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.55);color:#cfd6dd;font:12px/1.4 system-ui,sans-serif;pointer-events:none}
-#pie-david a{color:#7fb8ff;text-decoration:none;font-weight:600;pointer-events:auto}
-#pie-david a:hover{text-decoration:underline}
-</style>
-
-</head>
+</style></head>
 <body>
 <h1>Parchís</h1>
 <div class="game">
@@ -144,5 +137,4 @@ MP=installMultiplayer({
   onMode:seat=>{human=seat;turn();$('np').disabled=true;$('nw').disabled=true},
   onLeave:()=>{$('np').disabled=false;$('nw').disabled=false;nw()}
 });
-</script><footer id="pie-david"><span>Creado por David Camacho</span><span>·</span><a href="https://1dam-dcamper062.github.io/Juegos/">&larr; Volver al inicio</a></footer>
-</body></html>
+</script></body></html>

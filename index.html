@@ -63,7 +63,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);c
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{margin-bottom:14px}
 .row{display:flex;gap:10px;margin-top:6px}
-.link{background:none;border:0;color:var(--ac);cursor:pointer;padding:0}\n.passwrap{display:flex;gap:8px;align-items:center}.passwrap input{flex:1;min-width:0}.passwrap button{margin-top:6px}\n#accountActions{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}#accountActions[hidden]{display:none}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;padding:0}\n.passwrap{display:flex;gap:8px;align-items:center}.passwrap input{flex:1;min-width:0}.passwrap button{margin-top:6px}.eye-btn{width:42px;min-width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:19px;border-radius:10px}\n#accountActions{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}#accountActions[hidden]{display:none}
 #player{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
 #player.on{display:flex}
 #bar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -74,13 +74,6 @@ dialog h2{margin-bottom:14px}
 footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:720px){.hero{grid-template-columns:1fr}header{padding:10px 14px;gap:10px}main{padding:22px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-
-<style>
-#pie-david{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.55);color:#cfd6dd;font:12px/1.4 system-ui,sans-serif;pointer-events:none}
-#pie-david a{color:#7fb8ff;text-decoration:none;font-weight:600;pointer-events:auto}
-#pie-david a:hover{text-decoration:underline}
-</style>
-
 </style>
 </head>
 <body>
@@ -126,19 +119,22 @@ footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top
     </div>
   </section>
 </main>
-<footer id="pie-david"><span>Creado por David Camacho</span><span>·</span><a href="https://1dam-dcamper062.github.io/Juegos/">&larr; Volver al inicio</a></footer>
+<footer>Creado por David Camacho</footer>
 
 <dialog id="dlg">
   <h2 id="dTitle">Entrar</h2>
   <form method="dialog" id="dForm">
     <label>Usuario<input id="dUser" autocomplete="username" minlength="3" maxlength="20" required></label>
     <label>Contraseña
-      <div class="passwrap"><input id="dPass" type="password" autocomplete="current-password" minlength="6" required><button class="btn" id="dShowPass" type="button" aria-label="Mostrar contraseña">Ver</button></div>
+      <div class="passwrap"><input id="dPass" type="password" autocomplete="current-password" minlength="6" required><button class="btn eye-btn" id="dShowPass" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button></div>
     </label>
     <div class="row"><button class="btn pri" id="dOk" type="submit">Entrar</button><button class="btn" id="dCancel" type="button">Cancelar</button></div>
     <div id="accountActions" hidden>
+      <label>Contraseña actual
+        <div class="passwrap"><input id="dCurrentPass" type="password" minlength="6" autocomplete="current-password"><button class="btn eye-btn" id="dShowCurrentPass" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button></div>
+      </label>
       <label>Nueva contraseña
-        <div class="passwrap"><input id="dNewPass" type="password" minlength="6" autocomplete="new-password"><button class="btn" id="dShowNewPass" type="button">Ver</button></div>
+        <div class="passwrap"><input id="dNewPass" type="password" minlength="6" autocomplete="new-password"><button class="btn eye-btn" id="dShowNewPass" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button></div>
       </label>
       <button class="btn pri" id="dChangePass" type="button">Cambiar contraseña</button>
       <button class="link" id="dLogout" type="button">Cerrar sesión</button>
@@ -224,8 +220,16 @@ const API = {
   async changePassword(current, next) {
     if (!SES) throw new Error("Inicia sesión primero.");
     if (remote) {
-      const r = await sb("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password: next }) });
-      return r;
+      if (!current) throw new Error("Escribe tu contraseña actual.");
+      // Verifica la contraseña actual y renueva el token antes de cambiarla.
+      const auth = await sb("/auth/v1/token?grant_type=password", {
+        method: "POST",
+        body: JSON.stringify({ email: mail(SES.name), password: current })
+      });
+      SES = { ...SES, token: auth.access_token, refresh: auth.refresh_token };
+      LS("g_session", SES);
+      mpClient = null;
+      return await sb("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password: next }) });
     }
     const us = LS("g_users") || {}, key = SES.name.toLowerCase();
     if (us[key] !== await hash(current)) throw new Error("La contraseña actual no es correcta.");
@@ -382,7 +386,7 @@ $("accBtn").onclick = () => {
     $("dForm").querySelector("label").hidden = true;
     $("dPass").required = false; $("dPass").value = "";
     $("dOk").hidden = true; $("dSwitch").hidden = true;
-    $("accountActions").hidden = false; $("dNewPass").value = "";
+    $("accountActions").hidden = false; $("dNewPass").value = ""; $("dCurrentPass").value = "";
     $("dlg").showModal();
     return;
   }
@@ -393,19 +397,23 @@ $("dCancel").onclick = () => $("dlg").close();
 function togglePassword(inputId, buttonId) {
   const input = $(inputId), button = $(buttonId);
   input.type = input.type === "password" ? "text" : "password";
-  button.textContent = input.type === "password" ? "Ver" : "Ocultar";
-  button.setAttribute("aria-label", input.type === "password" ? "Mostrar contraseña" : "Ocultar contraseña");
+  const visible = input.type === "text";
+  button.textContent = visible ? "🙈" : "👁";
+  button.setAttribute("aria-label", visible ? "Ocultar contraseña" : "Mostrar contraseña");
+  button.title = visible ? "Ocultar contraseña" : "Mostrar contraseña";
 }
 $("dShowPass").onclick = () => togglePassword("dPass", "dShowPass");
+$("dShowCurrentPass").onclick = () => togglePassword("dCurrentPass", "dShowCurrentPass");
 $("dShowNewPass").onclick = () => togglePassword("dNewPass", "dShowNewPass");
 $("dChangePass").onclick = async () => {
-  const next = $("dNewPass").value, m = $("dMsg");
+  const next = $("dNewPass").value, current = $("dCurrentPass").value, m = $("dMsg");
+  if (current.length < 6) { m.className = "msg err"; m.textContent = "Escribe tu contraseña actual."; return; }
   if (next.length < 6) { m.className = "msg err"; m.textContent = "La nueva contraseña debe tener al menos 6 caracteres."; return; }
   m.className = "msg"; m.textContent = "Actualizando contraseña…";
   try {
-    await API.changePassword("", next);
+    await API.changePassword(current, next);
     m.className = "msg ok"; m.textContent = "Contraseña cambiada correctamente.";
-    $("dNewPass").value = "";
+    $("dNewPass").value = ""; $("dCurrentPass").value = "";
   } catch (err) { m.className = "msg err"; m.textContent = "No se pudo cambiar: " + err.message; }
 };
 $("dLogout").onclick = async () => {

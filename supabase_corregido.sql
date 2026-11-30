@@ -78,7 +78,7 @@ begin
   if p_game not in ('ajedrez','damas','parchis') then raise exception 'Juego no válido'; end if;
   if p_capacity not in (2,4) or (p_game <> 'parchis' and p_capacity <> 2) then raise exception 'Número de jugadores no válido'; end if;
   loop
-    v_code := upper(substr(encode(gen_random_bytes(5),'hex'),1,6));
+    v_code := upper(substr(md5(random()::text || clock_timestamp()::text || auth.uid()::text),1,6));
     exit when not exists(select 1 from public.multiplayer_games where code=v_code and status <> 'finished');
   end loop;
   insert into public.multiplayer_games(code,game,host_id,player_ids,capacity,state,turn_seat,status)
