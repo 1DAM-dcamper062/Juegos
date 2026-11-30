@@ -138,6 +138,19 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
   .mobile-drawer{display:none!important}
 }
 
+/* Tus juegos favoritos + tarjetas con corazón */
+.card{position:relative;display:block;padding:0;text-align:left}
+.card-play{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.card-play .thumb{width:100%}
+.card-play .info{padding:16px 48px 19px 18px}
+.favorite-btn{position:absolute;right:12px;bottom:15px;width:34px;height:34px;border-radius:50%;border:1px solid #494158;background:#211d2b;color:#aaa2b5;display:grid;place-items:center;font-size:19px;line-height:1;cursor:pointer;transition:transform .18s,background .18s,color .18s,border-color .18s}
+.favorite-btn:hover{transform:scale(1.1);border-color:#ff6b91;color:#ff6b91}
+.favorite-btn.is-favorite{background:#ff4f83;color:white;border-color:#ff4f83;box-shadow:0 4px 14px #ff4f8344}
+#v-favoritos .section-heading{margin-bottom:10px}
+#v-favoritos .empty{padding:20px 0}
+#v-favoritos .empty[hidden]{display:none}
+@media(max-width:600px){.card-play .info{padding:11px 42px 13px 12px}.favorite-btn{right:8px;bottom:10px;width:29px;height:29px;font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -147,6 +160,7 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
   <nav id="nav">
     <a href="#inicio" data-v="inicio">Inicio</a>
     <a href="#juegos" data-v="juegos">Juegos</a>
+    <a href="#favoritos" data-v="favoritos">♥ Tus juegos favoritos</a>
     <a href="#bug" data-v="bug">Reportar un bug</a>
   </nav>
   <button class="btn" id="accBtn">Iniciar sesión</button>
@@ -154,7 +168,7 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menú principal">
   <div class="drawer-brand">GAMEHUB</div>
-  <nav id="mobileNav"><a href="#inicio" data-v="inicio">⌂ &nbsp; Inicio</a><a href="#juegos" data-v="juegos">▦ &nbsp; Juegos</a><a href="#bug" data-v="bug">⚑ &nbsp; Reportar un bug</a></nav>
+  <nav id="mobileNav"><a href="#inicio" data-v="inicio">⌂ &nbsp; Inicio</a><a href="#juegos" data-v="juegos">▦ &nbsp; Juegos</a><a href="#favoritos" data-v="favoritos">♥ &nbsp; Tus juegos favoritos</a><a href="#bug" data-v="bug">⚑ &nbsp; Reportar un bug</a></nav>
   <button class="btn" id="drawerProfile">👤 Mi perfil</button>
 </aside>
 
@@ -177,6 +191,12 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
     <div class="grid" id="allGrid"></div>
   </section>
 
+  <section class="view" id="v-favoritos">
+    <div class="section-heading"><div><span class="eyebrow">TU COLECCIÓN PERSONAL</span><h2>Tus juegos favoritos</h2></div></div>
+    <p class="empty" id="favoritesEmpty">Pulsa el corazón de cualquier juego para guardarlo aquí.</p>
+    <div class="grid" id="favoritesGrid"></div>
+  </section>
+
   <section class="view" id="v-bug">
     <h2>Reportar un bug</h2>
     <div class="box" style="max-width:560px">
@@ -187,7 +207,7 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
     </div>
   </section>
   <section class="view" id="v-perfil"><h2>Mi perfil</h2><div class="box"><div class="profile-head"><img id="profileAvatar" class="avatar" alt="Foto de perfil"><div><h2 id="profileDisplayName">Jugador</h2><p id="profileSince" style="color:var(--mut);margin:4px 0"></p><label style="margin:10px 0 0">Cambiar foto de perfil<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div></div><div class="profile-grid" id="profileStats"></div><div class="profile-grid"><label>Nombre<input id="profileFirst" maxlength="40" placeholder="Tu nombre"></label><label>Apellidos (opcional)<input id="profileLast" maxlength="60" placeholder="Tus apellidos"></label><label>Nombre de usuario<input id="profileUsername" disabled></label><label>Presentación (opcional)<input id="profileBio" maxlength="120" placeholder="Cuéntanos algo sobre ti"></label></div><div class="profile-actions"><button class="btn pri" id="saveProfile">Guardar cambios</button><button class="btn" id="profileChangePass">Cambiar contraseña</button><button class="btn" id="profileLogout">Cerrar sesión</button></div><p class="msg" id="profileMsg"></p></div><h2 style="margin-top:30px">Tu actividad por juego</h2><div class="profile-table box" id="profileGames"></div><h2 style="margin-top:30px">Clasificación por juego</h2><div class="tabs" id="rankTabs"></div><div class="profile-table box" id="profileRanking"></div></section></main>
-<footer>GAMEHUB <span>·</span> JUEGA A TU MANERA</footer>
+<footer>GAMEHUB <span>·</span> JUEGA A TU MANERA <span>·</span> Creado por David Camacho</footer>
 
 <dialog id="dlg">
   <h2 id="dTitle">Entrar</h2>
@@ -374,32 +394,51 @@ const fmtTime = s => s >= 3600 ? Math.floor(s / 3600) + " h " + Math.floor(s % 3
 function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2600); }
 
 /* ===== Vistas ===== */
-const card = g => `<button class="card" data-play="${g.id}"><div class="thumb">${thumb(g.id)}</div><div class="info"><h3>${g.name}</h3><p>${g.desc}</p><span class="chip">${g.tag}</span></div></button>`;
+const favKey = () => "g_favs_" + (SES?.uid || "guest");
+const getFavorites = () => LS(favKey()) || [];
+const isFavorite = id => getFavorites().includes(id);
+function toggleFavorite(id) {
+  const favs = getFavorites();
+  const next = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  LS(favKey(), next);
+  renderAll();
+  renderFavorites();
+  renderHome();
+  toast(next.includes(id) ? "Añadido a tus favoritos" : "Eliminado de tus favoritos");
+}
+const card = g => `<article class="card"><button class="card-play" data-play="${g.id}" aria-label="Jugar a ${g.name}"><div class="thumb">${thumb(g.id)}</div><div class="info"><h3>${g.name}</h3><p>${g.desc}</p><span class="chip">${g.tag}</span></div></button><button class="favorite-btn ${isFavorite(g.id) ? "is-favorite" : ""}" data-favorite="${g.id}" aria-label="${isFavorite(g.id) ? "Quitar de" : "Añadir a"} favoritos" aria-pressed="${isFavorite(g.id)}" title="${isFavorite(g.id) ? "Quitar de favoritos" : "Añadir a favoritos"}">♥</button></article>`;
 
 function renderHome() {
-  const played = GAMES.filter(g => PROG[g.id]).sort((a, b) => PROG[b.id].last - PROG[a.id].last);
-  const feat = played[0] || GAMES[0];
-  $("hello").textContent = SES ? "¡Qué bueno verte, " + SES.name + "!" : "Entra en GAMEHUB y empieza a jugar";
-  $("heroTxt").textContent = SES ? (played[0] ? "Tu última partida fue en " + feat.name + ". ¿Listo para superar tu récord?" : "Tu aventura empieza aquí. Elige un juego y registra tus primeras partidas.") : "Tu próximo juego favorito está a un clic. Explora, compite y supera tus propios récords.";
-  $("heroPlay").textContent = played[0] ? "Seguir con " + feat.name : "Jugar ahora";
-  $("heroPlay").dataset.play = feat.id;
-  $("heroThumb").innerHTML = thumb(feat.id);
+  $("hello").innerHTML = "Tu próxima<br><em>partida empieza aquí.</em>";
+  $("heroTxt").textContent = "Explora todos los juegos, descubre nuevos retos y guarda tus favoritos para tenerlos siempre a mano.";
+  $("heroPlay").textContent = "Explorar juegos";
+  $("heroPlay").removeAttribute("data-play");
+  $("heroThumb").innerHTML = thumb("Parkour");
   const tot = Object.values(PROG);
-  const gamesPlayed=tot.filter(p=>(p.plays||0)>0).length, totalPlays=tot.reduce((a,p)=>a+(p.plays||0),0), totalSecs=tot.reduce((a,p)=>a+(p.secs||0),0);
-  $("stats").innerHTML = `<div><b>${GAMES.length}</b><span>juegos disponibles</span></div><div><b>${SES?totalPlays:"∞"}</b><span>partidas ${SES?"jugadas":"por jugar"}</span></div><div><b>${SES?gamesPlayed+"/"+GAMES.length:"Online"}</b><span>${SES?"juegos probados":"Retos multijugador"}</span></div><div><b>${SES?fmtTime(totalSecs):"24/7"}</b><span>${SES?"tiempo jugado":"Diversión cuando quieras"}</span></div>`;
-  $("contTitle").textContent = played.length ? "Tus juegos" : "Todos los juegos";
-  $("homeGrid").innerHTML = (played.length ? played : GAMES).map(g => card(g) ).join("");
+  const gamesPlayed = tot.filter(p => (p.plays || 0) > 0).length;
+  const totalPlays = tot.reduce((a,p) => a + (p.plays || 0), 0);
+  const totalSecs = tot.reduce((a,p) => a + (p.secs || 0), 0);
+  $("stats").innerHTML = `<div><b>${GAMES.length}</b><span>juegos disponibles</span></div><div><b>${SES ? totalPlays : "∞"}</b><span>partidas ${SES ? "jugadas" : "por jugar"}</span></div><div><b>${SES ? gamesPlayed + "/" + GAMES.length : "Online"}</b><span>${SES ? "juegos probados" : "Retos multijugador"}</span></div><div><b>${SES ? fmtTime(totalSecs) : "24/7"}</b><span>${SES ? "tiempo jugado" : "Diversión cuando quieras"}</span></div>`;
+  $("contTitle").textContent = "Juegos destacados";
+  $("homeGrid").innerHTML = GAMES.map(g => card(g)).join("");
 }
 function renderAll() { $("allGrid").innerHTML = GAMES.map(card).join(""); }
+function renderFavorites() {
+  const favs = getFavorites();
+  const games = GAMES.filter(g => favs.includes(g.id));
+  $("favoritesEmpty").hidden = games.length > 0;
+  $("favoritesGrid").innerHTML = games.map(card).join("");
+}
 
 function show(v) {
-  if (!["inicio", "juegos", "bug", "perfil"].includes(v)) v = "inicio";
+  if (!["inicio", "juegos", "favoritos", "bug", "perfil"].includes(v)) v = "inicio";
   if(v==="perfil"&&!SES){v="inicio";toast("Inicia sesión para ver tu perfil");}
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   document.querySelectorAll("#nav a,#mobileNav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
   closeDrawer();
   if (v === "inicio") renderHome();
   if (v === "juegos") renderAll();
+  if (v === "favoritos") renderFavorites();
   if (v === "perfil") renderProfile();
   window.scrollTo(0, 0);
 }
@@ -411,7 +450,10 @@ $("drawerProfile").onclick=()=>{closeDrawer();if(SES){location.hash="perfil";sho
 $("mobileNav").addEventListener("click",e=>{if(e.target.closest("a"))closeDrawer();});
 
 document.addEventListener("click", e => {
-  const p = e.target.closest("[data-play]"); if (p) return play(p.dataset.play);
+  const fav = e.target.closest("[data-favorite]");
+  if (fav) { e.preventDefault(); e.stopPropagation(); return toggleFavorite(fav.dataset.favorite); }
+  const p = e.target.closest("[data-play]");
+  if (p) return play(p.dataset.play);
 });
 
 /* ===== Reproductor ===== */
@@ -435,7 +477,7 @@ async function closeGame() {
 }
 $("pExit").onclick = closeGame;
 $("pFull").onclick = () => $("player").requestFullscreen?.();
-$("heroPlay").onclick = () => play($("heroPlay").dataset.play);
+$("heroPlay").onclick = () => { location.hash = "juegos"; show("juegos"); };
 
 /* Los juegos envían su mejor puntuación con: parent.postMessage({type:"score", score:1234}, "*") */
 addEventListener("message", e => {

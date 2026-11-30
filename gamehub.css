@@ -127,3 +127,16 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
   .drawer-scrim{display:none!important}
   .mobile-drawer{display:none!important}
 }
+
+/* Tus juegos favoritos + tarjetas con corazón */
+.card{position:relative;display:block;padding:0;text-align:left}
+.card-play{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.card-play .thumb{width:100%}
+.card-play .info{padding:16px 48px 19px 18px}
+.favorite-btn{position:absolute;right:12px;bottom:15px;width:34px;height:34px;border-radius:50%;border:1px solid #494158;background:#211d2b;color:#aaa2b5;display:grid;place-items:center;font-size:19px;line-height:1;cursor:pointer;transition:transform .18s,background .18s,color .18s,border-color .18s}
+.favorite-btn:hover{transform:scale(1.1);border-color:#ff6b91;color:#ff6b91}
+.favorite-btn.is-favorite{background:#ff4f83;color:white;border-color:#ff4f83;box-shadow:0 4px 14px #ff4f8344}
+#v-favoritos .section-heading{margin-bottom:10px}
+#v-favoritos .empty{padding:20px 0}
+#v-favoritos .empty[hidden]{display:none}
+@media(max-width:600px){.card-play .info{padding:11px 42px 13px 12px}.favorite-btn{right:8px;bottom:10px;width:29px;height:29px;font-size:16px}}
