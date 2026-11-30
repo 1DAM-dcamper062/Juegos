@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Damas</title><link rel="stylesheet" href="juegos.css"></head>
+<title>Damas</title><link rel="stylesheet" href="juegos.css">
+<style>
+#pie-david{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.55);color:#cfd6dd;font:12px/1.4 system-ui,sans-serif;pointer-events:none}
+#pie-david a{color:#7fb8ff;text-decoration:none;font-weight:600;pointer-events:auto}
+#pie-david a:hover{text-decoration:underline}
+</style>
+
+</head>
 <body>
 <h1>Damas</h1>
 <div class="game">
@@ -99,4 +106,5 @@ MP=installMultiplayer({
   onMode:seat=>{human=seat===0;flip=seat===1;sel=-1;trail=[];$('nw').disabled=true;$('cl').disabled=true;$('un').disabled=true;after()},
   onLeave:()=>{$('nw').disabled=false;$('cl').disabled=false;$('un').disabled=false;nw()}
 });
-</script></body></html>
+</script><footer id="pie-david"><span>Creado por David Camacho</span><span>·</span><a href="https://1dam-dcamper062.github.io/Juegos/">&larr; Volver al inicio</a></footer>
+</body></html>

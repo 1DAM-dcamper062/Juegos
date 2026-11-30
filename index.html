@@ -74,6 +74,13 @@ dialog h2{margin-bottom:14px}
 footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:720px){.hero{grid-template-columns:1fr}header{padding:10px 14px;gap:10px}main{padding:22px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+<style>
+#pie-david{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.55);color:#cfd6dd;font:12px/1.4 system-ui,sans-serif;pointer-events:none}
+#pie-david a{color:#7fb8ff;text-decoration:none;font-weight:600;pointer-events:auto}
+#pie-david a:hover{text-decoration:underline}
+</style>
+
 </style>
 </head>
 <body>
@@ -119,7 +126,7 @@ footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top
     </div>
   </section>
 </main>
-<footer>Creado por David Camacho</footer>
+<footer id="pie-david"><span>Creado por David Camacho</span><span>·</span><a href="https://1dam-dcamper062.github.io/Juegos/">&larr; Volver al inicio</a></footer>
 
 <dialog id="dlg">
   <h2 id="dTitle">Entrar</h2>
