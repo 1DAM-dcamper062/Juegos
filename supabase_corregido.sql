@@ -141,3 +141,9 @@ do $$ begin
 exception when duplicate_object then null;
 when undefined_object then null;
 end $$;
+
+-- Fotos de perfil
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('avatars','avatars',true,3145728,array['image/png','image/jpeg','image/webp']) on conflict(id) do update set public=true,file_size_limit=3145728,allowed_mime_types=array['image/png','image/jpeg','image/webp'];
+drop policy if exists "Cada usuario sube su avatar" on storage.objects; create policy "Cada usuario sube su avatar" on storage.objects for insert to authenticated with check(bucket_id='avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Cada usuario actualiza su avatar" on storage.objects; create policy "Cada usuario actualiza su avatar" on storage.objects for update to authenticated using(bucket_id='avatars' and (storage.foldername(name))[1]=auth.uid()::text) with check(bucket_id='avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Avatares públicos" on storage.objects; create policy "Avatares públicos" on storage.objects for select to anon,authenticated using(bucket_id='avatars');

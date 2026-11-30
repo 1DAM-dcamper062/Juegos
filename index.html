@@ -64,7 +64,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{margin-bottom:14px}
 .row{display:flex;gap:10px;margin-top:6px}
 .link{background:none;border:0;color:var(--ac);cursor:pointer;padding:0}\n.passwrap{display:flex;gap:8px;align-items:center}.passwrap input{flex:1;min-width:0}.passwrap button{margin-top:6px}.eye-btn{width:42px;min-width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:19px;border-radius:10px}\n#accountActions{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}#accountActions[hidden]{display:none}
-#player{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
+.profile-head{display:flex;align-items:center;gap:22px;margin-bottom:24px;flex-wrap:wrap}.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;background:#252b3a;border:3px solid var(--ac)}.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.profile-stat{background:#202635;border:1px solid var(--line);border-radius:12px;padding:16px}.profile-stat b{display:block;font:700 28px "Chakra Petch",sans-serif}.profile-stat span{color:var(--mut);font-size:13px}.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.profile-table{overflow-x:auto}.profile-table table{min-width:420px}#player{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
 #player.on{display:flex}
 #bar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
 #bar strong{font-family:"Chakra Petch",sans-serif;flex:1}
@@ -84,7 +84,7 @@ footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top
     <a href="#juegos" data-v="juegos">Juegos</a>
     <a href="#bug" data-v="bug">Reportar un bug</a>
   </nav>
-  <button class="btn" id="accBtn">Entrar</button>
+  <button class="btn" id="accBtn">Iniciar sesión</button>
 </header>
 
 <main>
@@ -118,7 +118,7 @@ footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top
       <p class="msg" id="bugMsg"></p>
     </div>
   </section>
-</main>
+  <section class="view" id="v-perfil"><h2>Mi perfil</h2><div class="box"><div class="profile-head"><img id="profileAvatar" class="avatar" alt="Foto de perfil"><div><h2 id="profileDisplayName">Jugador</h2><p id="profileSince" style="color:var(--mut);margin:4px 0"></p><label style="margin:10px 0 0">Cambiar foto de perfil<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div></div><div class="profile-grid" id="profileStats"></div><div class="profile-grid"><label>Nombre<input id="profileFirst" maxlength="40" placeholder="Tu nombre"></label><label>Apellidos (opcional)<input id="profileLast" maxlength="60" placeholder="Tus apellidos"></label><label>Nombre de usuario<input id="profileUsername" disabled></label><label>Presentación (opcional)<input id="profileBio" maxlength="120" placeholder="Cuéntanos algo sobre ti"></label></div><div class="profile-actions"><button class="btn pri" id="saveProfile">Guardar cambios</button><button class="btn" id="profileChangePass">Cambiar contraseña</button><button class="btn" id="profileLogout">Cerrar sesión</button></div><p class="msg" id="profileMsg"></p></div><h2 style="margin-top:30px">Tu actividad por juego</h2><div class="profile-table box" id="profileGames"></div><h2 style="margin-top:30px">Clasificación por juego</h2><div class="tabs" id="rankTabs"></div><div class="profile-table box" id="profileRanking"></div></section></main>
 <footer>Creado por David Camacho</footer>
 
 <dialog id="dlg">
@@ -129,7 +129,7 @@ footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top
       <div class="passwrap"><input id="dPass" type="password" autocomplete="current-password" minlength="6" required><button class="btn eye-btn" id="dShowPass" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button></div>
     </label>
     <div class="row"><button class="btn pri" id="dOk" type="submit">Entrar</button><button class="btn" id="dCancel" type="button">Cancelar</button></div>
-    <div id="accountActions" hidden>
+    <button class="link" id="dForgot" type="button" hidden>¿Has olvidado la contraseña? Cambiar contraseña</button><div id="recoveryActions" hidden><label>Contraseña actual<div class="passwrap"><input id="dRecoverCurrent" type="password"><button class="btn eye-btn" id="dShowRecoverCurrent" type="button">👁</button></div></label><label>Nueva contraseña<div class="passwrap"><input id="dRecoverNew" type="password"><button class="btn eye-btn" id="dShowRecoverNew" type="button">👁</button></div></label><button class="btn pri" id="dRecoverSave" type="button">Actualizar contraseña</button></div><div id="accountActions" hidden>
       <label>Contraseña actual
         <div class="passwrap"><input id="dCurrentPass" type="password" minlength="6" autocomplete="current-password"><button class="btn eye-btn" id="dShowCurrentPass" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button></div>
       </label>
@@ -201,7 +201,7 @@ const API = {
     if (remote) {
       const j = await sb("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email: mail(u), password: p, data: { username: u } }) });
       if (!j.access_token) throw new Error("Desactiva «Confirm email» en Supabase para registrar usuarios.");
-      return { uid: j.user.id, name: u, token: j.access_token, refresh: j.refresh_token };
+      return { uid: j.user.id, name: u, token: j.access_token, refresh: j.refresh_token, meta:j.user.user_metadata||{} };
     }
     const us = LS("g_users") || {};
     if (us[u.toLowerCase()]) throw new Error("Ese usuario ya existe.");
@@ -211,7 +211,7 @@ const API = {
   async login(u, p) {
     if (remote) {
       const j = await sb("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email: mail(u), password: p }) });
-      return { uid: j.user.id, name: j.user.user_metadata?.username || u, token: j.access_token, refresh: j.refresh_token };
+      return { uid: j.user.id, name: j.user.user_metadata?.username || u, token: j.access_token, refresh: j.refresh_token, meta:j.user.user_metadata||{} };
     }
     const us = LS("g_users") || {};
     if (us[u.toLowerCase()] !== await hash(p)) throw new Error("Usuario o contraseña incorrectos.");
@@ -245,6 +245,10 @@ const API = {
     LS("g_prog_" + (SES?.uid || "guest"), PROG);
     if (remote && SES) await sb("/rest/v1/progress", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ user_id: SES.uid, data: PROG, updated_at: new Date().toISOString() }) });
   },
+  async updateProfile(data) { if(!SES)throw new Error("Inicia sesión."); if(remote){const j=await sb("/auth/v1/user",{method:"PUT",body:JSON.stringify({data:{...(SES.meta||{}),...data,username:SES.name}})});SES={...SES,meta:j.user?.user_metadata||{...(SES.meta||{}),...data}};LS("g_session",SES);}else{SES.meta={...(SES.meta||{}),...data};LS("g_session",SES);} },
+  async uploadAvatar(file) { if(!SES)throw new Error("Inicia sesión."); if(!remote){const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file);});SES.meta={...(SES.meta||{}),avatar_url:data};LS("g_session",SES);return data;} const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=`${SES.uid}/avatar.${ext}`;const r=await fetch(`${CFG.URL}/storage/v1/object/avatars/${path}`,{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+SES.token,"Content-Type":file.type,"x-upsert":"true"},body:file});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||"No se pudo subir la foto. Ejecuta el SQL de configuración.");const url=`${CFG.URL}/storage/v1/object/public/avatars/${path}?v=${Date.now()}`;await API.updateProfile({avatar_url:url});return url; },
+  async saveScore(game,score){if(remote&&SES&&Number.isFinite(score)&&score>0)await sb("/rest/v1/scores",{method:"POST",body:JSON.stringify({game,user_id:SES.uid,username:SES.name,score:Math.round(score)})});},
+  async ranking(game){if(!remote)return [];return sb(`/rest/v1/scores?game=eq.${encodeURIComponent(game)}&select=username,score,created_at&order=score.desc&limit=10`,{headers:{Authorization:"Bearer "+CFG.KEY}});},
   async addBug(game, text) {
     if (remote) return sb("/rest/v1/bugs", { method: "POST", body: JSON.stringify({ game, text, username: SES?.name || null }) });
     const a = LS("g_bugs") || []; a.push({ game, text, username: SES?.name || null, at: new Date().toISOString() }); LS("g_bugs", a);
@@ -320,11 +324,13 @@ function renderHome() {
 function renderAll() { $("allGrid").innerHTML = GAMES.map(card).join(""); }
 
 function show(v) {
-  if (!["inicio", "juegos", "bug"].includes(v)) v = "inicio";
+  if (!["inicio", "juegos", "bug", "perfil"].includes(v)) v = "inicio";
+  if(v==="perfil"&&!SES){v="inicio";toast("Inicia sesión para ver tu perfil");}
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
   if (v === "inicio") renderHome();
   if (v === "juegos") renderAll();
+  if (v === "perfil") renderProfile();
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -347,7 +353,7 @@ async function closeGame() {
   const { g, t0 } = cur;
   const p = PROG[g.id] || { plays: 0, best: 0, secs: 0, last: 0 };
   p.plays++; p.secs += Math.round((Date.now() - t0) / 1000); p.best = Math.max(p.best, cur.best); p.last = Date.now();
-  PROG[g.id] = p; cur = null;
+  PROG[g.id] = p; if(SES&&cur.best>0)API.saveScore(g.id,cur.best).catch(()=>{}); cur = null;
   $("player").classList.remove("on"); $("frame").src = "about:blank"; document.body.style.overflow = "";
   try { await API.saveProg(); } catch (e) { toast("No se pudo sincronizar el progreso"); }
   show(location.hash.slice(1));
@@ -368,30 +374,15 @@ function setMode(m) {
   mode = m;
   $("dForm").querySelector("label").hidden = false;
   $("dPass").required = true; $("dOk").hidden = false; $("dSwitch").hidden = false;
-  $("accountActions").hidden = true;
+  $("accountActions").hidden = true; $("recoveryActions").hidden=true; $("dForgot").hidden=true;
   $("dTitle").textContent = m === "login" ? "Entrar" : "Crear cuenta";
   $("dOk").textContent = m === "login" ? "Entrar" : "Crear cuenta";
   $("dSwitch").textContent = m === "login" ? "¿No tienes cuenta? Crear una" : "¿Ya tienes cuenta? Entrar";
   $("dPass").autocomplete = m === "login" ? "current-password" : "new-password";
   $("dMsg").textContent = "";
 }
-function setSession(s) {
-  mpClient = null; SES = s; s ? LS("g_session", s) : localStorage.removeItem("g_session");
-  $("accBtn").textContent = s ? s.name + " · Salir" : "Entrar";
-}
-$("accBtn").onclick = () => {
-  if (SES) {
-    setMode("account");
-    $("dTitle").textContent = "Mi cuenta · " + SES.name;
-    $("dForm").querySelector("label").hidden = true;
-    $("dPass").required = false; $("dPass").value = "";
-    $("dOk").hidden = true; $("dSwitch").hidden = true;
-    $("accountActions").hidden = false; $("dNewPass").value = ""; $("dCurrentPass").value = "";
-    $("dlg").showModal();
-    return;
-  }
-  setMode("login"); $("dlg").showModal();
-};
+function setSession(s){mpClient=null;SES=s;s?LS("g_session",s):localStorage.removeItem("g_session");$("accBtn").textContent=s?"👤 Mi perfil":"Iniciar sesión";$("accBtn").classList.toggle("pri",!!s);}
+$("accBtn").onclick=()=>{if(SES){location.hash="perfil";show("perfil");}else{setMode("login");$("dlg").showModal();}};
 $("dSwitch").onclick = () => setMode(mode === "login" ? "signup" : "login");
 $("dCancel").onclick = () => $("dlg").close();
 function togglePassword(inputId, buttonId) {
@@ -432,8 +423,18 @@ $("dForm").addEventListener("submit", async e => {
     for (const k in guest) if (!mine[k] || guest[k].last > mine[k].last) mine[k] = guest[k];  // conserva lo jugado como invitado
     PROG = mine; localStorage.removeItem("g_prog_guest"); await API.saveProg().catch(() => {});
     $("dlg").close(); $("dPass").value = ""; toast("Hola, " + s.name); show(location.hash.slice(1));
-  } catch (err) { m.className = "msg err"; m.textContent = err.message; }
+  } catch(err){m.className="msg err";m.textContent=err.message;if(mode==="login")$("dForgot").hidden=false;}
 });
+$("dForgot").onclick=()=>{$("recoveryActions").hidden=false;$("dForgot").hidden=true;$("dMsg").className="msg";$ ("dMsg").textContent="Por seguridad, confirma tu contraseña actual para cambiarla.";};
+$("dShowRecoverCurrent").onclick=()=>togglePassword("dRecoverCurrent","dShowRecoverCurrent");$("dShowRecoverNew").onclick=()=>togglePassword("dRecoverNew","dShowRecoverNew");
+$("dRecoverSave").onclick=async()=>{const u=$("dUser").value.trim(),c=$("dRecoverCurrent").value,n=$("dRecoverNew").value,m=$("dMsg");if(n.length<6){m.className="msg err";m.textContent="La nueva contraseña debe tener al menos 6 caracteres.";return;}try{m.textContent="Comprobando cuenta…";const a=await API.login(u,c);setSession(a);await API.changePassword(c,n);$("dlg").close();toast("Contraseña actualizada");}catch(e){m.className="msg err";m.textContent=e.message;}};
+function renderProfile(){if(!SES)return;const d=SES.meta||{};$("profileDisplayName").textContent=[d.first_name,d.last_name].filter(Boolean).join(" ")||SES.name;$("profileSince").textContent="Usuario @"+SES.name;$("profileAvatar").src=d.avatar_url||"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#30394c"/><text x="50" y="65" text-anchor="middle" font-size="48" fill="#ffcf3f">${(SES.name[0]||"J").toUpperCase()}</text></svg>`);$("profileFirst").value=d.first_name||"";$("profileLast").value=d.last_name||"";$("profileUsername").value=SES.name;$("profileBio").value=d.bio||"";const a=Object.values(PROG),plays=a.reduce((n,x)=>n+(x.plays||0),0),secs=a.reduce((n,x)=>n+(x.secs||0),0);$("profileStats").innerHTML=`<div class="profile-stat"><b>${plays}</b><span>Partidas jugadas</span></div><div class="profile-stat"><b>${a.filter(x=>(x.plays||0)>0).length}/${GAMES.length}</b><span>Juegos probados</span></div><div class="profile-stat"><b>${fmtTime(secs)}</b><span>Tiempo de juego</span></div>`;$("profileGames").innerHTML=`<table><thead><tr><th>Juego</th><th>Partidas</th><th>Mejor puntuación</th></tr></thead><tbody>${GAMES.map(g=>{const x=PROG[g.id]||{};return `<tr><td>${g.name}</td><td>${x.plays||0}</td><td>${x.best||0}</td></tr>`}).join("")}</tbody></table>`;$("rankTabs").innerHTML=GAMES.map((g,i)=>`<button class="${i===0?"on":""}" data-rank="${g.id}">${g.name}</button>`).join("");loadRanking(GAMES[0].id);}
+async function loadRanking(g){$("rankTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.rank===g));try{const a=await API.ranking(g);$("profileRanking").innerHTML=a.length?`<table><thead><tr><th>#</th><th>Jugador</th><th>Puntuación</th></tr></thead><tbody>${a.map((r,i)=>`<tr class="${r.username===SES?.name?"me":""}"><td>${i+1}</td><td>${esc(r.username)}</td><td>${r.score}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">Todavía no hay puntuaciones registradas para este juego.</p>`;}catch(e){$("profileRanking").textContent="No se pudo cargar la clasificación: "+e.message;}}
+$("rankTabs").addEventListener("click",e=>{const b=e.target.closest("[data-rank]");if(b)loadRanking(b.dataset.rank);});
+$("saveProfile").onclick=async()=>{const m=$("profileMsg");try{await API.updateProfile({first_name:$("profileFirst").value.trim(),last_name:$("profileLast").value.trim(),bio:$("profileBio").value.trim()});m.className="msg ok";m.textContent="Perfil actualizado.";renderProfile();}catch(e){m.className="msg err";m.textContent=e.message;}};
+$("avatarFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3*1024*1024||!/^image\/(png|jpeg|webp)$/.test(f.type)){toast("Usa una imagen PNG, JPG o WEBP de menos de 3 MB");return;}try{$("profileMsg").textContent="Subiendo foto…";$("profileAvatar").src=await API.uploadAvatar(f);$("profileMsg").textContent="Foto actualizada.";}catch(x){$("profileMsg").textContent=x.message;}};
+$("profileChangePass").onclick=()=>{setMode("account");$("dTitle").textContent="Cambiar contraseña";$("dForm").querySelector("label").hidden=true;$("dPass").required=false;$("dOk").hidden=true;$("dSwitch").hidden=true;$("accountActions").hidden=false;$("dlg").showModal();};
+$("profileLogout").onclick=async()=>{await closeGame();setSession(null);PROG={};location.hash="inicio";show("inicio");toast("Sesión cerrada");};
 
 /* ===== Bugs ===== */
 $("bugGame").innerHTML = GAMES.map(g => `<option value="${g.id}">${g.name}</option>`).join("") + '<option value="web">La página</option>';
