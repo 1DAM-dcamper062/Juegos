@@ -232,6 +232,12 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
   #accBtn.account-signed span{max-width:100px}
 }
 
+
+.drawer-profile{display:flex;align-items:center;gap:12px;padding:12px 14px!important;min-height:58px;border:1px solid #393247!important;background:#211d2b!important;color:#fff!important}
+.drawer-profile-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#30394c;color:#b5ff5c;font-size:19px}
+.drawer-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.drawer-profile-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -250,7 +256,7 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menú principal">
   <div class="drawer-brand">GAMEHUB</div>
   <nav id="mobileNav"><a href="#inicio" data-v="inicio">⌂ &nbsp; Inicio</a><a href="#juegos" data-v="juegos">▦ &nbsp; Juegos</a><a href="#favoritos" data-v="favoritos">♥ &nbsp; Juegos favoritos</a><a href="#bug" data-v="bug">⚑ &nbsp; Reportar un bug</a></nav>
-  <button class="btn" id="drawerProfile">👤 Mi perfil</button>
+  <button class="btn drawer-profile" id="drawerProfile" type="button"><span class="drawer-profile-avatar" id="drawerProfileAvatar">👤</span><span class="drawer-profile-name" id="drawerProfileName">Iniciar sesión</span></button>
 </aside>
 
 <main>
@@ -592,10 +598,21 @@ function setMode(m) {
 }
 function avatarFallback(name){return "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#30394c"/><text x="50" y="65" text-anchor="middle" font-size="48" fill="#b5ff5c">${(name?.[0]||"J").toUpperCase()}</text></svg>`);}
 function displayUserName(s){const d=s?.meta||{};return [d.first_name,d.last_name].filter(Boolean).join(" ")||s?.name||"Jugador";}
-function refreshAccountButton(){const b=$("accBtn");if(!b)return;if(!SES){b.textContent="Iniciar sesión";b.classList.remove("pri");b.classList.remove("account-signed");return;}const photo=SES.meta?.avatar_url||avatarFallback(SES.name);b.innerHTML=`<img class="account-avatar" src="${photo}" alt=""><span>${displayUserName(SES)}</span>`;b.classList.add("pri","account-signed");}
+function refreshAccountButton(){
+  const b=$("accBtn"),drawer=$("drawerProfile");
+  if(!SES){
+    if(b){b.textContent="Iniciar sesión";b.classList.remove("pri","account-signed");}
+    if(drawer){$("drawerProfileAvatar").textContent="👤";$("drawerProfileName").textContent="Iniciar sesión";drawer.classList.remove("account-signed");}
+    return;
+  }
+  const photo=SES.meta?.avatar_url||avatarFallback(SES.name),name=displayUserName(SES);
+  if(b){b.innerHTML=`<img class="account-avatar" src="${photo}" alt=""><span>${name}</span>`;b.classList.add("pri","account-signed");}
+  if(drawer){$("drawerProfileAvatar").innerHTML=`<img src="${photo}" alt="">`;$("drawerProfileName").textContent=name;drawer.classList.add("account-signed");}
+}
 function setSession(s){mpClient=null;SES=s;s?LS("g_session",s):localStorage.removeItem("g_session");refreshAccountButton();}
 refreshAccountButton();
 $("accBtn").onclick=()=>{if(SES){location.hash="perfil";show("perfil");}else{setMode("login");$("dlg").showModal();}};
+$("drawerProfile").onclick=()=>{if(SES){location.hash="perfil";show("perfil");$("mobileDrawer").classList.remove("on");$("drawerScrim").classList.remove("on");}else{setMode("login");$("dlg").showModal();}};
 $("dSwitch").onclick = () => setMode(mode === "login" ? "signup" : "login");
 $("dCancel").onclick = () => $("dlg").close();
 function togglePassword(inputId, buttonId) {
