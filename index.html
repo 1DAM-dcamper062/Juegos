@@ -209,6 +209,29 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
   #v-perfil #profileStats{grid-template-columns:1fr}
 }
 
+
+/* Cuenta iniciada: foto y nombre en cabecera */
+#accBtn.account-signed{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 7px;border-radius:999px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accBtn .account-avatar{width:30px;height:30px;flex:0 0 30px;object-fit:cover;border-radius:50%;border:2px solid #b5ff5c;background:#30394c}
+#accBtn.account-signed span{overflow:hidden;text-overflow:ellipsis;max-width:165px}
+#removeAvatar{margin-top:8px;color:#ff9bad;border-color:#604050;background:#211822}
+#removeAvatar:hover{background:#321d2a;border-color:#ff6b91}
+@media(max-width:600px){#accBtn.account-signed{max-width:150px;padding:5px 9px 5px 5px;gap:6px}#accBtn .account-avatar{width:26px;height:26px;flex-basis:26px}#accBtn.account-signed span{max-width:100px}}
+
+
+/* Cabecera de sesión y navegación desktop */
+@media(min-width:851px){
+  #nav a[href="#favoritos"]{white-space:nowrap}
+}
+#accBtn.account-signed{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 7px;border-radius:999px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accBtn .account-avatar{width:30px;height:30px;flex:0 0 30px;object-fit:cover;border-radius:50%;border:2px solid #b5ff5c;background:#30394c}
+#accBtn.account-signed span{overflow:hidden;text-overflow:ellipsis;max-width:190px}
+@media(max-width:600px){
+  #accBtn.account-signed{max-width:150px;padding:5px 9px 5px 5px;gap:6px}
+  #accBtn .account-avatar{width:26px;height:26px;flex-basis:26px}
+  #accBtn.account-signed span{max-width:100px}
+}
+
 </style>
 </head>
 <body>
@@ -218,7 +241,7 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
   <nav id="nav">
     <a href="#inicio" data-v="inicio">Inicio</a>
     <a href="#juegos" data-v="juegos">Juegos</a>
-    <a href="#favoritos" data-v="favoritos">♥ Tus juegos favoritos</a>
+    <a href="#favoritos" data-v="favoritos">Juegos favoritos</a>
     <a href="#bug" data-v="bug">Reportar un bug</a>
   </nav>
   <button class="btn" id="accBtn">Iniciar sesión</button>
@@ -226,7 +249,7 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menú principal">
   <div class="drawer-brand">GAMEHUB</div>
-  <nav id="mobileNav"><a href="#inicio" data-v="inicio">⌂ &nbsp; Inicio</a><a href="#juegos" data-v="juegos">▦ &nbsp; Juegos</a><a href="#favoritos" data-v="favoritos">♥ &nbsp; Tus juegos favoritos</a><a href="#bug" data-v="bug">⚑ &nbsp; Reportar un bug</a></nav>
+  <nav id="mobileNav"><a href="#inicio" data-v="inicio">⌂ &nbsp; Inicio</a><a href="#juegos" data-v="juegos">▦ &nbsp; Juegos</a><a href="#favoritos" data-v="favoritos">♥ &nbsp; Juegos favoritos</a><a href="#bug" data-v="bug">⚑ &nbsp; Reportar un bug</a></nav>
   <button class="btn" id="drawerProfile">👤 Mi perfil</button>
 </aside>
 
@@ -264,7 +287,7 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
       <p class="msg" id="bugMsg"></p>
     </div>
   </section>
-  <section class="view" id="v-perfil"><h2>Mi perfil</h2><div class="box"><div class="profile-head"><img id="profileAvatar" class="avatar" alt="Foto de perfil"><div><h2 id="profileDisplayName">Jugador</h2><p id="profileSince" style="color:var(--mut);margin:4px 0"></p><label style="margin:10px 0 0">Cambiar foto de perfil<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div></div><div class="profile-grid" id="profileStats"></div><div class="profile-grid"><label>Nombre<input id="profileFirst" maxlength="40" placeholder="Tu nombre"></label><label>Apellidos (opcional)<input id="profileLast" maxlength="60" placeholder="Tus apellidos"></label><label>Nombre de usuario<input id="profileUsername" disabled></label><label>Presentación (opcional)<input id="profileBio" maxlength="120" placeholder="Cuéntanos algo sobre ti"></label></div><div class="profile-actions"><button class="btn pri" id="saveProfile">Guardar cambios</button><button class="btn" id="profileChangePass">Cambiar contraseña</button><button class="btn" id="profileLogout">Cerrar sesión</button></div><p class="msg" id="profileMsg"></p></div><h2 style="margin-top:30px">Tu actividad por juego</h2><div class="profile-table box" id="profileGames"></div><h2 style="margin-top:30px">Clasificación por juego</h2><div class="tabs" id="rankTabs"></div><div class="profile-table box" id="profileRanking"></div></section></main>
+  <section class="view" id="v-perfil"><h2>Mi perfil</h2><div class="box"><div class="profile-head"><img id="profileAvatar" class="avatar" alt="Foto de perfil"><div><h2 id="profileDisplayName">Jugador</h2><p id="profileSince" style="color:var(--mut);margin:4px 0"></p><label style="margin:10px 0 0">Cambiar foto de perfil<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="btn" id="removeAvatar" type="button">Eliminar foto de perfil</button></div></div><div class="profile-grid" id="profileStats"></div><div class="profile-grid"><label>Nombre<input id="profileFirst" maxlength="40" placeholder="Tu nombre"></label><label>Apellidos (opcional)<input id="profileLast" maxlength="60" placeholder="Tus apellidos"></label><label>Nombre de usuario<input id="profileUsername" disabled></label><label>Presentación (opcional)<input id="profileBio" maxlength="120" placeholder="Cuéntanos algo sobre ti"></label></div><div class="profile-actions"><button class="btn pri" id="saveProfile">Guardar cambios</button><button class="btn" id="profileChangePass">Cambiar contraseña</button><button class="btn" id="profileLogout">Cerrar sesión</button></div><p class="msg" id="profileMsg"></p></div><h2 style="margin-top:30px">Tu actividad por juego</h2><div class="profile-table box" id="profileGames"></div><h2 style="margin-top:30px">Clasificación por juego</h2><div class="tabs" id="rankTabs"></div><div class="profile-table box" id="profileRanking"></div></section></main>
 <footer class="gamehub-footer">
   <div class="footer-brand">GAMEHUB <span>·</span> JUEGA A TU MANERA</div>
   <div class="footer-rule"></div>
@@ -397,6 +420,7 @@ const API = {
   },
   async updateProfile(data) { if(!SES)throw new Error("Inicia sesión."); if(remote){const j=await sb("/auth/v1/user",{method:"PUT",body:JSON.stringify({data:{...(SES.meta||{}),...data,username:SES.name}})});SES={...SES,meta:j.user?.user_metadata||{...(SES.meta||{}),...data}};LS("g_session",SES);}else{SES.meta={...(SES.meta||{}),...data};LS("g_session",SES);} },
   async uploadAvatar(file) { if(!SES)throw new Error("Inicia sesión."); if(!remote){const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file);});SES.meta={...(SES.meta||{}),avatar_url:data};LS("g_session",SES);return data;} const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=`${SES.uid}/avatar.${ext}`;const r=await fetch(`${CFG.URL}/storage/v1/object/avatars/${path}`,{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+SES.token,"Content-Type":file.type,"x-upsert":"true"},body:file});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||"No se pudo subir la foto. Ejecuta el SQL de configuración.");const url=`${CFG.URL}/storage/v1/object/public/avatars/${path}?v=${Date.now()}`;await API.updateProfile({avatar_url:url});return url; },
+  async deleteAvatar() { if(!SES)throw new Error("Inicia sesión."); const current=(SES.meta||{}).avatar_url||""; if(remote&&current){const marker="/storage/v1/object/public/avatars/";const at=current.indexOf(marker);if(at>=0){const path=decodeURIComponent(current.slice(at+marker.length).split("?")[0]);const r=await fetch(`${CFG.URL}/storage/v1/object/avatars/${path}`,{method:"DELETE",headers:{apikey:CFG.KEY,Authorization:"Bearer "+SES.token}});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||"No se pudo eliminar la foto del almacenamiento.");}}} await API.updateProfile({avatar_url:null});return true; },
   async saveScore(game,score){if(remote&&SES&&Number.isFinite(score)&&score>0)await sb("/rest/v1/scores",{method:"POST",body:JSON.stringify({game,user_id:SES.uid,username:SES.name,score:Math.round(score)})});},
   async ranking(game){if(!remote)return [];return sb(`/rest/v1/scores?game=eq.${encodeURIComponent(game)}&select=username,score,created_at&order=score.desc&limit=10`,{headers:{Authorization:"Bearer "+CFG.KEY}});},
   async addBug(game, text) {
@@ -560,7 +584,11 @@ function setMode(m) {
   $("dPass").autocomplete = m === "login" ? "current-password" : "new-password";
   $("dMsg").textContent = "";
 }
-function setSession(s){mpClient=null;SES=s;s?LS("g_session",s):localStorage.removeItem("g_session");$("accBtn").textContent=s?"👤 Mi perfil":"Iniciar sesión";$("accBtn").classList.toggle("pri",!!s);}
+function avatarFallback(name){return "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#30394c"/><text x="50" y="65" text-anchor="middle" font-size="48" fill="#b5ff5c">${(name?.[0]||"J").toUpperCase()}</text></svg>`);}
+function displayUserName(s){const d=s?.meta||{};return [d.first_name,d.last_name].filter(Boolean).join(" ")||s?.name||"Jugador";}
+function refreshAccountButton(){const b=$("accBtn");if(!b)return;if(!SES){b.textContent="Iniciar sesión";b.classList.remove("pri");b.classList.remove("account-signed");return;}const photo=SES.meta?.avatar_url||avatarFallback(SES.name);b.innerHTML=`<img class="account-avatar" src="${photo}" alt=""><span>${displayUserName(SES)}</span>`;b.classList.add("pri","account-signed");}
+function setSession(s){mpClient=null;SES=s;s?LS("g_session",s):localStorage.removeItem("g_session");refreshAccountButton();}
+refreshAccountButton();
 $("accBtn").onclick=()=>{if(SES){location.hash="perfil";show("perfil");}else{setMode("login");$("dlg").showModal();}};
 $("dSwitch").onclick = () => setMode(mode === "login" ? "signup" : "login");
 $("dCancel").onclick = () => $("dlg").close();
@@ -607,11 +635,12 @@ $("dForm").addEventListener("submit", async e => {
 $("dForgot").onclick=()=>{$("recoveryActions").hidden=false;$("dForgot").hidden=true;$("dMsg").className="msg";$ ("dMsg").textContent="Por seguridad, confirma tu contraseña actual para cambiarla.";};
 $("dShowRecoverCurrent").onclick=()=>togglePassword("dRecoverCurrent","dShowRecoverCurrent");$("dShowRecoverNew").onclick=()=>togglePassword("dRecoverNew","dShowRecoverNew");
 $("dRecoverSave").onclick=async()=>{const u=$("dUser").value.trim(),c=$("dRecoverCurrent").value,n=$("dRecoverNew").value,m=$("dMsg");if(n.length<6){m.className="msg err";m.textContent="La nueva contraseña debe tener al menos 6 caracteres.";return;}try{m.textContent="Comprobando cuenta…";const a=await API.login(u,c);setSession(a);await API.changePassword(c,n);$("dlg").close();toast("Contraseña actualizada");}catch(e){m.className="msg err";m.textContent=e.message;}};
-function renderProfile(){if(!SES)return;const d=SES.meta||{};$("profileDisplayName").textContent=[d.first_name,d.last_name].filter(Boolean).join(" ")||SES.name;$("profileSince").textContent="Usuario @"+SES.name;$("profileAvatar").src=d.avatar_url||"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#30394c"/><text x="50" y="65" text-anchor="middle" font-size="48" fill="#ffcf3f">${(SES.name[0]||"J").toUpperCase()}</text></svg>`);$("profileFirst").value=d.first_name||"";$("profileLast").value=d.last_name||"";$("profileUsername").value=SES.name;$("profileBio").value=d.bio||"";const a=Object.values(PROG),plays=a.reduce((n,x)=>n+(x.plays||0),0),secs=a.reduce((n,x)=>n+(x.secs||0),0);$("profileStats").innerHTML=`<div class="profile-stat"><b>${plays}</b><span>Partidas jugadas</span></div><div class="profile-stat"><b>${a.filter(x=>(x.plays||0)>0).length}/${GAMES.length}</b><span>Juegos probados</span></div><div class="profile-stat"><b>${fmtTime(secs)}</b><span>Tiempo de juego</span></div>`;$("profileGames").innerHTML=`<table><thead><tr><th>Juego</th><th>Partidas</th><th>Mejor puntuación</th></tr></thead><tbody>${GAMES.map(g=>{const x=PROG[g.id]||{};return `<tr><td>${g.name}</td><td>${x.plays||0}</td><td>${x.best||0}</td></tr>`}).join("")}</tbody></table>`;$("rankTabs").innerHTML=GAMES.map((g,i)=>`<button class="${i===0?"on":""}" data-rank="${g.id}">${g.name}</button>`).join("");loadRanking(GAMES[0].id);}
+function renderProfile(){if(!SES)return;const d=SES.meta||{};$("profileDisplayName").textContent=[d.first_name,d.last_name].filter(Boolean).join(" ")||SES.name;$("profileSince").textContent="Usuario @"+SES.name;$("profileAvatar").src=d.avatar_url||avatarFallback(SES.name);refreshAccountButton();$("profileFirst").value=d.first_name||"";$("profileLast").value=d.last_name||"";$("profileUsername").value=SES.name;$("profileBio").value=d.bio||"";const a=Object.values(PROG),plays=a.reduce((n,x)=>n+(x.plays||0),0),secs=a.reduce((n,x)=>n+(x.secs||0),0);$("profileStats").innerHTML=`<div class="profile-stat"><b>${plays}</b><span>Partidas jugadas</span></div><div class="profile-stat"><b>${a.filter(x=>(x.plays||0)>0).length}/${GAMES.length}</b><span>Juegos probados</span></div><div class="profile-stat"><b>${fmtTime(secs)}</b><span>Tiempo de juego</span></div>`;$("profileGames").innerHTML=`<table><thead><tr><th>Juego</th><th>Partidas</th><th>Mejor puntuación</th></tr></thead><tbody>${GAMES.map(g=>{const x=PROG[g.id]||{};return `<tr><td>${g.name}</td><td>${x.plays||0}</td><td>${x.best||0}</td></tr>`}).join("")}</tbody></table>`;$("rankTabs").innerHTML=GAMES.map((g,i)=>`<button class="${i===0?"on":""}" data-rank="${g.id}">${g.name}</button>`).join("");loadRanking(GAMES[0].id);}
 async function loadRanking(g){$("rankTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.rank===g));try{const a=await API.ranking(g);$("profileRanking").innerHTML=a.length?`<table><thead><tr><th>#</th><th>Jugador</th><th>Puntuación</th></tr></thead><tbody>${a.map((r,i)=>`<tr class="${r.username===SES?.name?"me":""}"><td>${i+1}</td><td>${esc(r.username)}</td><td>${r.score}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">Todavía no hay puntuaciones registradas para este juego.</p>`;}catch(e){$("profileRanking").textContent="No se pudo cargar la clasificación: "+e.message;}}
 $("rankTabs").addEventListener("click",e=>{const b=e.target.closest("[data-rank]");if(b)loadRanking(b.dataset.rank);});
 $("saveProfile").onclick=async()=>{const m=$("profileMsg");try{await API.updateProfile({first_name:$("profileFirst").value.trim(),last_name:$("profileLast").value.trim(),bio:$("profileBio").value.trim()});m.className="msg ok";m.textContent="Perfil actualizado.";renderProfile();}catch(e){m.className="msg err";m.textContent=e.message;}};
-$("avatarFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3*1024*1024||!/^image\/(png|jpeg|webp)$/.test(f.type)){toast("Usa una imagen PNG, JPG o WEBP de menos de 3 MB");return;}try{$("profileMsg").textContent="Subiendo foto…";$("profileAvatar").src=await API.uploadAvatar(f);$("profileMsg").textContent="Foto actualizada.";}catch(x){$("profileMsg").textContent=x.message;}};
+$("avatarFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3*1024*1024||!/^image\/(png|jpeg|webp)$/.test(f.type)){toast("Usa una imagen PNG, JPG o WEBP de menos de 3 MB");return;}try{$("profileMsg").textContent="Subiendo foto…";$("profileAvatar").src=await API.uploadAvatar(f);refreshAccountButton();$("profileMsg").textContent="Foto actualizada.";}catch(x){$("profileMsg").textContent=x.message;}};
+$("removeAvatar").onclick=async()=>{if(!SES)return;try{$("removeAvatar").disabled=true;$("profileMsg").textContent="Eliminando foto…";await API.deleteAvatar();$("avatarFile").value="";renderProfile();$("profileMsg").textContent="Foto de perfil eliminada.";}catch(x){$("profileMsg").textContent=x.message;}finally{$("removeAvatar").disabled=false;}};
 $("profileChangePass").onclick=()=>{setMode("account");$("dTitle").textContent="Cambiar contraseña";$("dForm").querySelector("label").hidden=true;$("dPass").required=false;$("dOk").hidden=true;$("dSwitch").hidden=true;$("accountActions").hidden=false;$("dlg").showModal();};
 $("profileLogout").onclick=async()=>{await closeGame();setSession(null);PROG={};location.hash="inicio";show("inicio");toast("Sesión cerrada");};
 

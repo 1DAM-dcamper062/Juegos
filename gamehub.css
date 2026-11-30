@@ -197,3 +197,24 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
   #v-perfil .profile-head label{text-align:left}
   #v-perfil #profileStats{grid-template-columns:1fr}
 }
+
+/* Cuenta iniciada: foto y nombre en cabecera */
+#accBtn.account-signed{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 7px;border-radius:999px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accBtn .account-avatar{width:30px;height:30px;flex:0 0 30px;object-fit:cover;border-radius:50%;border:2px solid #b5ff5c;background:#30394c}
+#accBtn.account-signed span{overflow:hidden;text-overflow:ellipsis;max-width:165px}
+#removeAvatar{margin-top:8px;color:#ff9bad;border-color:#604050;background:#211822}
+#removeAvatar:hover{background:#321d2a;border-color:#ff6b91}
+@media(max-width:600px){#accBtn.account-signed{max-width:150px;padding:5px 9px 5px 5px;gap:6px}#accBtn .account-avatar{width:26px;height:26px;flex-basis:26px}#accBtn.account-signed span{max-width:100px}}
+
+/* Cabecera de sesión y navegación desktop */
+@media(min-width:851px){
+  #nav a[href="#favoritos"]{white-space:nowrap}
+}
+#accBtn.account-signed{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 7px;border-radius:999px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accBtn .account-avatar{width:30px;height:30px;flex:0 0 30px;object-fit:cover;border-radius:50%;border:2px solid #b5ff5c;background:#30394c}
+#accBtn.account-signed span{overflow:hidden;text-overflow:ellipsis;max-width:190px}
+@media(max-width:600px){
+  #accBtn.account-signed{max-width:150px;padding:5px 9px 5px 5px;gap:6px}
+  #accBtn .account-avatar{width:26px;height:26px;flex-basis:26px}
+  #accBtn.account-signed span{max-width:100px}
+}
