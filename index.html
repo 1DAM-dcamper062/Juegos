@@ -420,7 +420,13 @@ const API = {
   },
   async updateProfile(data) { if(!SES)throw new Error("Inicia sesión."); if(remote){const j=await sb("/auth/v1/user",{method:"PUT",body:JSON.stringify({data:{...(SES.meta||{}),...data,username:SES.name}})});SES={...SES,meta:j.user?.user_metadata||{...(SES.meta||{}),...data}};LS("g_session",SES);}else{SES.meta={...(SES.meta||{}),...data};LS("g_session",SES);} },
   async uploadAvatar(file) { if(!SES)throw new Error("Inicia sesión."); if(!remote){const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file);});SES.meta={...(SES.meta||{}),avatar_url:data};LS("g_session",SES);return data;} const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=`${SES.uid}/avatar.${ext}`;const r=await fetch(`${CFG.URL}/storage/v1/object/avatars/${path}`,{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+SES.token,"Content-Type":file.type,"x-upsert":"true"},body:file});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||"No se pudo subir la foto. Ejecuta el SQL de configuración.");const url=`${CFG.URL}/storage/v1/object/public/avatars/${path}?v=${Date.now()}`;await API.updateProfile({avatar_url:url});return url; },
-  async deleteAvatar() { if(!SES)throw new Error("Inicia sesión."); const current=(SES.meta||{}).avatar_url||""; if(remote&&current){const marker="/storage/v1/object/public/avatars/";const at=current.indexOf(marker);if(at>=0){const path=decodeURIComponent(current.slice(at+marker.length).split("?")[0]);const r=await fetch(`${CFG.URL}/storage/v1/object/avatars/${path}`,{method:"DELETE",headers:{apikey:CFG.KEY,Authorization:"Bearer "+SES.token}});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||"No se pudo eliminar la foto del almacenamiento.");}}} await API.updateProfile({avatar_url:null});return true; },
+  async deleteAvatar() {
+    if(!SES) throw new Error("Inicia sesión.");
+    // Quitar la referencia de la foto del perfil sin intentar borrar el objeto
+    // de Supabase Storage, ya que ese borrado puede estar bloqueado por RLS.
+    await API.updateProfile({avatar_url:null});
+    return true;
+  },
   async saveScore(game,score){if(remote&&SES&&Number.isFinite(score)&&score>0)await sb("/rest/v1/scores",{method:"POST",body:JSON.stringify({game,user_id:SES.uid,username:SES.name,score:Math.round(score)})});},
   async ranking(game){if(!remote)return [];return sb(`/rest/v1/scores?game=eq.${encodeURIComponent(game)}&select=username,score,created_at&order=score.desc&limit=10`,{headers:{Authorization:"Bearer "+CFG.KEY}});},
   async addBug(game, text) {
