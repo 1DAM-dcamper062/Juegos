@@ -1,38 +1,116 @@
-# DCP
+<div align="center">
 
-Web: [https://1dam-dcamper062.github.io/Juegos/](https://1dam-dcamper062.github.io/Juegos/)
+# 🎮 GAMEHUB
 
-## Multijugador online
+### JUEGA · COMPITE · SUPÉRATE
 
-Se ha añadido juego online para **Ajedrez**, **Damas** y **Parchís español**. Las partidas se crean mediante una sala con código y se sincronizan en tiempo real entre usuarios registrados.
+**Tu próxima partida empieza aquí.**
 
-### Preparación obligatoria en Supabase
+[🌐 Abrir GAMEHUB](https://1dam-dcamper062.github.io/Juegos/)
 
-1. Abre el proyecto de Supabase configurado en `index.html`.
-2. En **SQL Editor**, ejecuta el archivo completo `supabase.sql` (incluye las tablas anteriores y las funciones/tablas nuevas de multijugador).
-3. En **Project Settings → API**, comprueba que `index.html` conserva el Project URL y la clave publicable correctos.
-4. En **Authentication → Providers → Email**, habilita Email y desactiva la confirmación de correo si quieres mantener el registro directo que usa esta web.
-5. En **Database → Publications**, comprueba que `multiplayer_games` está en `supabase_realtime`. El SQL intenta añadirla automáticamente.
+---
 
-### Cómo jugar
+</div>
 
-1. Publica todos los archivos de esta carpeta en el mismo alojamiento y mantén sus nombres/rutas.
-2. Cada participante debe entrar en la web y registrarse o iniciar sesión. El modo multijugador no funciona como invitado ni en el modo local.
-3. Abre Ajedrez, Damas o Parchís.
-4. Un jugador pulsa **Crear sala** y comparte el código de seis caracteres.
-5. Los demás escriben el código y pulsan **Unirse**. La partida comienza cuando se ocupan todas las plazas.
-6. Ajedrez y Damas admiten dos jugadores. Parchís admite dos o cuatro jugadores; selecciona el número antes de crear la sala.
+## 📌 Sobre el proyecto
 
-### Reglas y funcionamiento
+**GAMEHUB** es una plataforma web de videojuegos creada por **David Camacho Pérez**. Reúne distintos juegos en un mismo sitio para que puedas entrar, jugar y seguir tu progreso desde una interfaz sencilla, adaptable y con una estética oscura.
 
-- Ajedrez conserva el motor de movimientos legales, jaque, enroque, captura al paso, promoción y tablas del juego original.
-- Damas conserva las reglas españolas incluidas en el juego: captura obligatoria, elección de la captura con mayor número de piezas, peones capturando hacia delante y damas de largo alcance.
-- Parchís conserva el tablero y el circuito español de 68 casillas, cuatro fichas por jugador, salida con 5, bonificación de 20 al comer, 10 al entrar en meta, barreras, seguros y regla de los tres seises.
-- Las partidas se sincronizan usando Supabase Realtime y funciones SQL con control de versión para evitar sobrescribir movimientos simultáneos.
+El proyecto está publicado mediante **GitHub Pages** y está pensado para utilizarse tanto en ordenador como en dispositivos móviles.
 
-### Archivos añadidos/modificados
+## ✨ Características principales
 
-- `index.html`: inicializa el cliente de Supabase y comparte la conexión autenticada con los juegos.
-- `multiplayer.js`: interfaz de salas, suscripción en tiempo real y envío de movimientos.
-- `ajedrez.html`, `damas.html`, `parchis.html`: integración del modo online.
-- `supabase.sql`: tablas, permisos y funciones SQL para crear/unirse/actualizar partidas.
+- **Catálogo de juegos:** acceso a los diferentes juegos disponibles desde una misma página.
+- **Cuentas de usuario:** registro e inicio de sesión.
+- **Perfil personal:** consulta y edición de los datos del perfil y de la foto de usuario.
+- **Favoritos:** guarda tus juegos preferidos con el icono del corazón y accede a ellos desde «Juegos favoritos».
+- **Estadísticas y progreso:** consulta la actividad y los resultados guardados.
+- **Clasificaciones:** consulta las puntuaciones disponibles para los juegos.
+- **Multijugador online:** disfruta de los juegos compatibles con partidas online.
+- **Aviso de errores:** formulario para comunicar incidencias o errores de la web.
+- **Diseño adaptable:** navegación optimizada para ordenador, tablet y móvil.
+- **Modo oscuro:** identidad visual oscura de GAMEHUB.
+
+## 🕹️ Juegos disponibles
+
+El catálogo incluye actualmente:
+
+- Ajedrez
+- Damas
+- Krunker
+- Moto 3D
+- Parchís
+- Parkour
+- Perro
+- Robot
+
+> La disponibilidad de cada juego y de sus funciones puede variar según la versión publicada.
+
+## 🧰 Tecnologías
+
+| Tecnología | Uso |
+|---|---|
+| HTML5 | Estructura de las páginas |
+| CSS3 | Diseño visual y adaptación a pantallas |
+| JavaScript | Interactividad y funcionamiento de la web |
+| Supabase | Servicios de autenticación y almacenamiento de datos, cuando está configurado |
+| GitHub Pages | Publicación y alojamiento del sitio |
+
+## 🚀 Cómo acceder
+
+No necesitas instalar ningún programa para jugar desde la web.
+
+1. Abre [GAMEHUB](https://1dam-dcamper062.github.io/Juegos/).
+2. Entra en **Juegos** para ver el catálogo.
+3. Selecciona un juego y empieza a jugar.
+4. Si quieres guardar tu actividad y utilizar las opciones de cuenta, inicia sesión.
+
+## 🧑‍💻 Publicación y mantenimiento
+
+GAMEHUB está alojado en GitHub Pages.
+
+Para publicar una actualización:
+
+1. Accede al repositorio de GitHub del proyecto.
+2. Sube o sustituye los archivos modificados respetando la estructura de carpetas.
+3. Guarda los cambios mediante un *commit*.
+4. Espera a que GitHub Pages termine de publicar la actualización.
+5. Abre la web y recarga con `Ctrl + F5` para evitar que el navegador utilice archivos antiguos de la caché.
+
+**Importante:** antes de sustituir archivos, conserva una copia de seguridad de la versión que está publicada y evita modificar archivos de servicios que ya estén funcionando si el cambio no lo requiere.
+
+## 🔐 Datos y cuentas
+
+Algunas funciones de cuenta y sincronización dependen de la configuración de Supabase del proyecto.
+
+- No publiques claves privadas, contraseñas ni tokens.
+- Las claves públicas que deban utilizarse en el navegador deben tener los permisos y las políticas de seguridad adecuados.
+- No compartas archivos de configuración con credenciales.
+- Antes de modificar tablas, políticas o almacenamiento, realiza una copia de seguridad y comprueba qué partes de la web dependen de ellos.
+
+## 🐛 Comunicar un problema
+
+Si encuentras un error:
+
+1. Anota qué estabas haciendo.
+2. Indica en qué juego o sección ocurrió.
+3. Describe qué esperabas que sucediera y qué ocurrió realmente.
+4. Si es posible, adjunta una captura de pantalla.
+
+También puedes utilizar el apartado **«Reportar un bug»** disponible en la propia web.
+
+## 🗺️ Próximas mejoras
+
+GAMEHUB puede seguir creciendo con nuevas ideas, juegos y mejoras de experiencia. Las sugerencias y los errores detectados ayudan a orientar futuras actualizaciones.
+
+---
+
+<div align="center">
+
+## GAMEHUB · JUEGA A TU MANERA
+
+**CREADO POR DAVID CAMACHO PÉREZ**
+
+[Visitar la web](https://1dam-dcamper062.github.io/Juegos/)
+
+</div>
