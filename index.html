@@ -151,6 +151,14 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
 #v-favoritos .empty[hidden]{display:none}
 @media(max-width:600px){.card-play .info{padding:11px 42px 13px 12px}.favorite-btn{right:8px;bottom:10px;width:29px;height:29px;font-size:16px}}
 
+
+/* Footer en dos líneas */
+.gamehub-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:27px 16px 25px;background:#100e16;border-top:1px solid #ffffff12;text-align:center}
+.gamehub-footer .footer-brand{font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:800;letter-spacing:.14em;color:#f4f1fb}
+.gamehub-footer .footer-brand span{color:#b5ff5c;padding:0 5px}
+.gamehub-footer .footer-rule{width:min(420px,78vw);height:1px;background:#51485f}
+.gamehub-footer .footer-credit{font-family:"DM Sans",sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;color:#a19bad}
+
 </style>
 </head>
 <body>
@@ -207,7 +215,11 @@ main{max-width:1240px;padding-top:34px}.hero{position:relative;grid-template-col
     </div>
   </section>
   <section class="view" id="v-perfil"><h2>Mi perfil</h2><div class="box"><div class="profile-head"><img id="profileAvatar" class="avatar" alt="Foto de perfil"><div><h2 id="profileDisplayName">Jugador</h2><p id="profileSince" style="color:var(--mut);margin:4px 0"></p><label style="margin:10px 0 0">Cambiar foto de perfil<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div></div><div class="profile-grid" id="profileStats"></div><div class="profile-grid"><label>Nombre<input id="profileFirst" maxlength="40" placeholder="Tu nombre"></label><label>Apellidos (opcional)<input id="profileLast" maxlength="60" placeholder="Tus apellidos"></label><label>Nombre de usuario<input id="profileUsername" disabled></label><label>Presentación (opcional)<input id="profileBio" maxlength="120" placeholder="Cuéntanos algo sobre ti"></label></div><div class="profile-actions"><button class="btn pri" id="saveProfile">Guardar cambios</button><button class="btn" id="profileChangePass">Cambiar contraseña</button><button class="btn" id="profileLogout">Cerrar sesión</button></div><p class="msg" id="profileMsg"></p></div><h2 style="margin-top:30px">Tu actividad por juego</h2><div class="profile-table box" id="profileGames"></div><h2 style="margin-top:30px">Clasificación por juego</h2><div class="tabs" id="rankTabs"></div><div class="profile-table box" id="profileRanking"></div></section></main>
-<footer>GAMEHUB <span>·</span> JUEGA A TU MANERA <span>·</span> Creado por David Camacho</footer>
+<footer class="gamehub-footer">
+  <div class="footer-brand">GAMEHUB <span>·</span> JUEGA A TU MANERA</div>
+  <div class="footer-rule"></div>
+  <div class="footer-credit">CREADO POR DAVID CAMACHO PÉREZ</div>
+</footer>
 
 <dialog id="dlg">
   <h2 id="dTitle">Entrar</h2>
