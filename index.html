@@ -645,7 +645,42 @@ function renderProfile(){if(!SES)return;const d=SES.meta||{};$("profileDisplayNa
 async function loadRanking(g){$("rankTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.rank===g));try{const a=await API.ranking(g);$("profileRanking").innerHTML=a.length?`<table><thead><tr><th>#</th><th>Jugador</th><th>Puntuación</th></tr></thead><tbody>${a.map((r,i)=>`<tr class="${r.username===SES?.name?"me":""}"><td>${i+1}</td><td>${esc(r.username)}</td><td>${r.score}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">Todavía no hay puntuaciones registradas para este juego.</p>`;}catch(e){$("profileRanking").textContent="No se pudo cargar la clasificación: "+e.message;}}
 $("rankTabs").addEventListener("click",e=>{const b=e.target.closest("[data-rank]");if(b)loadRanking(b.dataset.rank);});
 $("saveProfile").onclick=async()=>{const m=$("profileMsg");try{await API.updateProfile({first_name:$("profileFirst").value.trim(),last_name:$("profileLast").value.trim(),bio:$("profileBio").value.trim()});m.className="msg ok";m.textContent="Perfil actualizado.";renderProfile();}catch(e){m.className="msg err";m.textContent=e.message;}};
-$("avatarFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3*1024*1024||!/^image\/(png|jpeg|webp)$/.test(f.type)){toast("Usa una imagen PNG, JPG o WEBP de menos de 3 MB");return;}try{$("profileMsg").textContent="Subiendo foto…";$("profileAvatar").src=await API.uploadAvatar(f);refreshAccountButton();$("profileMsg").textContent="Foto actualizada.";}catch(x){$("profileMsg").textContent=x.message;}};
+async function compressAvatar(file){
+  // Redimensiona sin deformar y convierte a WebP para reducir el peso.
+  const imageURL=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((resolve,reject)=>{
+      const image=new Image();
+      image.onload=()=>resolve(image);
+      image.onerror=()=>reject(new Error("No se pudo leer la imagen."));
+      image.src=imageURL;
+    });
+    const maxSide=1200,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("No se pudo procesar la imagen.");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.86));
+    if(!blob)throw new Error("No se pudo comprimir la imagen.");
+    return new File([blob],"avatar.webp",{type:"image/webp",lastModified:Date.now()});
+  }finally{URL.revokeObjectURL(imageURL);}
+}
+$("avatarFile").onchange=async e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  if(f.size>10*1024*1024||!/^image\/(png|jpeg|webp)$/.test(f.type)){
+    toast("Usa una imagen PNG, JPG o WEBP de menos de 10 MB");e.target.value="";return;
+  }
+  try{
+    $("profileMsg").textContent="Preparando foto…";
+    const compressed=await compressAvatar(f);
+    $("profileMsg").textContent="Subiendo foto…";
+    $("profileAvatar").src=await API.uploadAvatar(compressed);
+    refreshAccountButton();
+    $("profileMsg").textContent="Foto actualizada.";
+  }catch(x){$("profileMsg").textContent=x.message;}
+};
 $("removeAvatar").onclick=async()=>{if(!SES)return;try{$("removeAvatar").disabled=true;$("profileMsg").textContent="Eliminando foto…";await API.deleteAvatar();$("avatarFile").value="";renderProfile();$("profileMsg").textContent="Foto de perfil eliminada.";}catch(x){$("profileMsg").textContent=x.message;}finally{$("removeAvatar").disabled=false;}};
 $("profileChangePass").onclick=()=>{setMode("account");$("dTitle").textContent="Cambiar contraseña";$("dForm").querySelector("label").hidden=true;$("dPass").required=false;$("dOk").hidden=true;$("dSwitch").hidden=true;$("accountActions").hidden=false;$("dlg").showModal();};
 $("profileLogout").onclick=async()=>{await closeGame();setSession(null);PROG={};location.hash="inicio";show("inicio");toast("Sesión cerrada");};
